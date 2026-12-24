@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: cloud/Dockerfile
+    restart: unless-stopped
+    environment:
+      CLOUD_DATA_DIR: /data
+      CLOUD_ALLOWED_ORIGINS: ${CLOUD_ALLOWED_ORIGINS:-*}
+      CLOUD_SYNC_INTERVAL: ${CLOUD_SYNC_INTERVAL:-600}
+    volumes:
+      - cloud_data:/data
+    expose:
+      - "8089"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8089/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  cloud_data:
+  caddy_data:
+  caddy_config:

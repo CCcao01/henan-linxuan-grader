@@ -1,0 +1,8 @@
+.DS_Store
+henan-linxuan-grader/data/store.json
+henan-linxuan-grader/data/*.tmp
+henan-linxuan-grader/logs/
+henan-linxuan-grader/cloud/data/
+**/__pycache__/
+*.pyc
+.env

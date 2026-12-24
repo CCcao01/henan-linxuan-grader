@@ -1,0 +1,13 @@
+{
+  "id": "beichen-YYYY-MM-DD-henan",
+  "title": "北辰某期河南遴选模考卷",
+  "published_at": "2027-01-10",
+  "issue_label": "第N期北辰河南遴选模考",
+  "source_urls": ["https://example.com/public-source"],
+  "paper_url": "",
+  "answer_url": "",
+  "credibility": "待核对",
+  "status": "pending",
+  "notes": "说明材料、参考答案和来源完整度。",
+  "papers": []
+}

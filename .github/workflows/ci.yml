@@ -1,0 +1,39 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JavaScript syntax
+        run: node --check henan-linxuan-grader/app.js
+      - name: Python syntax
+        run: python -m compileall -q henan-linxuan-grader
+      - name: Cloud server smoke test
+        run: python henan-linxuan-grader/cloud/test_server.py
+      - name: Build mobile site
+        run: python henan-linxuan-grader/build_mobile.py
+      - name: Verify standalone page
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('henan-linxuan-grader/dist/henan-linxuan-grader-mobile.html')
+          s = p.read_text(encoding='utf-8')
+          assert len(s) > 100000
+          assert not re.search(r'<script[^>]+src=', s)
+          assert not re.search(r'sk-[A-Za-z0-9]{10,}', s)
+          print('standalone page ok', len(s))
+          PY

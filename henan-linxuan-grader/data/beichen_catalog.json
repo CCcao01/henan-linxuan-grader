@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "updated_at": "2026-12-24",
+  "policy": "只登记有明确来源的北辰公开或用户提供资料；未核对完整的资料保持待确认状态。",
+  "issues": [
+    {
+      "id": "beichen-2025-03-15-henan",
+      "title": "2025年3月15日河南省市遴选笔试（北辰高分作答点评）",
+      "published_at": "2025-03-15",
+      "issue_label": "2025河南遴选真题点评",
+      "source_urls": [
+        "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxMjUwMg==&mid=2247492914&idx=1&sn=fc02645a196d4a88246dc23c26f3c1af",
+        "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxMjUwMg==&mid=2247492971&idx=1&sn=8fed0f63cbd95baaf970ad9f5ec9c528"
+      ],
+      "paper_url": "",
+      "answer_url": "",
+      "credibility": "高（北辰公开点评，回忆版框架）",
+      "status": "imported",
+      "paper_ids": [
+        "paper-20250315-hn"
+      ],
+      "notes": "已拆分为两道训练题；原始材料尚未完整收录。"
+    },
+    {
+      "id": "beichen-2024-03-17-henan",
+      "title": "2024年3月17日河南省市遴选笔试（北辰点评）",
+      "published_at": "2024-03-17",
+      "issue_label": "2024河南遴选真题点评",
+      "source_urls": [
+        "https://edulxw.cn/detail.html?id=93537&cat_id=212&sub_cat_id=213&area_id=0"
+      ],
+      "paper_url": "",
+      "answer_url": "",
+      "credibility": "高（北辰公开点评）",
+      "status": "imported",
+      "paper_ids": [
+        "paper-20240317-hn"
+      ],
+      "notes": "已拆分回忆版第一题。"
+    },
+    {
+      "id": "beichen-mock-25-2026",
+      "title": "第25届北辰杯遴选笔试模考",
+      "published_at": "2026-12-11",
+      "issue_label": "2026年第25届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-12-07/32e11202612070954089699.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7542"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-12-07/32e11202612070954089699.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-12-07/32e11202612070954089699.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-25"
+      ]
+    },
+    {
+      "id": "beichen-mock-24-2026",
+      "title": "第24届北辰杯遴选笔试模考",
+      "published_at": "2026-11-13",
+      "issue_label": "2026年第24届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-11-09/b2cf0202611090948586361.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7542"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-11-09/b2cf0202611090948586361.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-11-09/b2cf0202611090948586361.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-24"
+      ]
+    },
+    {
+      "id": "beichen-mock-23-2026",
+      "title": "第23届北辰杯遴选笔试模考",
+      "published_at": "2026-10-16",
+      "issue_label": "2026年第23届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-10-13/0d24b202610130933412000.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7542"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-10-13/0d24b202610130933412000.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-10-13/0d24b202610130933412000.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-23"
+      ]
+    },
+    {
+      "id": "beichen-mock-22-2026",
+      "title": "第22届北辰杯遴选笔试模考",
+      "published_at": "2026-09-11",
+      "issue_label": "2026年第22届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-09-07/1495120260907161338236.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7542"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-09-07/1495120260907161338236.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-09-07/1495120260907161338236.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含6道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-22"
+      ]
+    },
+    {
+      "id": "beichen-mock-21-2026",
+      "title": "第21届北辰杯遴选笔试模考",
+      "published_at": "2026-08-14",
+      "issue_label": "2026年第21届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-08-10/0cde9202608101733387137.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7542"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-08-10/0cde9202608101733387137.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-08-10/0cde9202608101733387137.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-21"
+      ]
+    },
+    {
+      "id": "beichen-mock-20-2026",
+      "title": "第20届北辰杯遴选笔试模考",
+      "published_at": "2026-07-17",
+      "issue_label": "2026年第20届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-07-14/ac2e7202607141613273284.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7347"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-07-14/ac2e7202607141613273284.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-07-14/ac2e7202607141613273284.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-20"
+      ]
+    },
+    {
+      "id": "beichen-mock-19-2026",
+      "title": "第19届北辰杯遴选笔试模考",
+      "published_at": "2026-06-12",
+      "issue_label": "2026年第19届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-06-08/64c73202606081521263926.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=7135"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-06-08/64c73202606081521263926.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-06-08/64c73202606081521263926.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-19"
+      ]
+    },
+    {
+      "id": "beichen-mock-18-2026",
+      "title": "第18届北辰杯遴选笔试模考",
+      "published_at": "2026-05-15",
+      "issue_label": "2026年第18届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-05-12/7c21b202605121153047039.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=6978"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-05-12/7c21b202605121153047039.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-05-12/7c21b202605121153047039.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-18"
+      ]
+    },
+    {
+      "id": "beichen-mock-17-2026",
+      "title": "第17届北辰杯遴选笔试模考",
+      "published_at": "2026-04-17",
+      "issue_label": "2026年第17届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-04-13/bb65520260413155855796.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=6826"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-04-13/bb65520260413155855796.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-04-13/bb65520260413155855796.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含4道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-17"
+      ]
+    },
+    {
+      "id": "beichen-mock-16-2026",
+      "title": "第16届北辰杯遴选笔试模考",
+      "published_at": "2026-03-06",
+      "issue_label": "2026年第16届北辰杯",
+      "source_urls": [
+        "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-03-04/1a6be202603040923482720.pdf",
+        "https://edulxw.cn/courses_details.html?type=gk&id=6636"
+      ],
+      "paper_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-03-04/1a6be202603040923482720.pdf",
+      "answer_url": "https://edulxw.oss-cn-hangzhou.aliyuncs.com/2026-03-04/1a6be202603040923482720.pdf",
+      "credibility": "高（北辰公开评分要点）",
+      "status": "imported",
+      "notes": "含5道题、原始材料和官方参考/评分要点；已生成题库待确认。",
+      "paper_ids": [
+        "beichen-mock-16"
+      ]
+    }
+  ]
+}

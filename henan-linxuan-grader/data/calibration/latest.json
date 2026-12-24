@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-24T16:58:49",
+  "sample_count": 0,
+  "bias_per_100": 0.0,
+  "mae_per_100": 0.0,
+  "within_2_count": 0,
+  "within_3_count": 0,
+  "top_errors": [],
+  "recommendations": [
+    "当前只有 0 份带北辰真实分的样本；继续积累，样本不足 3 份时不改采分点。"
+  ],
+  "applied_to_rubric": false,
+  "samples": []
+}

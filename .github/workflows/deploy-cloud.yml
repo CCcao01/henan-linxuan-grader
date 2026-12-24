@@ -1,0 +1,33 @@
+name: Deploy cloud server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deployment secrets
+        id: check
+        env:
+          SERVER_HOST: ${{ secrets.CLOUD_SERVER_HOST }}
+        run: |
+          if [ -n "$SERVER_HOST" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy with SSH
+        if: steps.check.outputs.ready == 'true'
+        env:
+          CLOUD_SERVER_HOST: ${{ secrets.CLOUD_SERVER_HOST }}
+          CLOUD_SERVER_USER: ${{ secrets.CLOUD_SERVER_USER }}
+          CLOUD_SERVER_PATH: ${{ secrets.CLOUD_SERVER_PATH }}
+          CLOUD_SSH_KEY: ${{ secrets.CLOUD_SSH_PRIVATE_KEY }}
+          CLOUD_KNOWN_HOSTS: ${{ secrets.CLOUD_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLOUD_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$CLOUD_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_ed25519 "$CLOUD_SERVER_USER@$CLOUD_SERVER_HOST" "cd '$CLOUD_SERVER_PATH' && git pull --ff-only && cd henan-linxuan-grader/cloud && sudo docker compose up -d --build"
+      - name: Explain skipped deployment
+        if: steps.check.outputs.ready != 'true'
+        run: echo "尚未配置服务器部署 Secrets，本次仅跳过服务器部署。"

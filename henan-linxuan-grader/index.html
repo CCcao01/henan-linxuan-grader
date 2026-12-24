@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>河南遴选批改台 · 北辰口径</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">豫</div>
+    <div>
+      <h1>河南遴选批改台</h1>
+      <p>北辰口径 · 逐点语义批改 · 本机运行</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="srvStatus" class="badge">连接中</span>
+    <button class="btn ghost" id="btnGuide">使用说明</button>
+    <button class="btn ghost" id="btnExportAll">备份数据</button>
+    <button class="btn ghost" id="btnImportAll">恢复备份</button>
+    <input type="file" id="fileImportAll" accept=".json" hidden>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="grade">批改工作台</button>
+  <button class="tab" data-tab="training">主动训练</button>
+  <button class="tab" data-tab="bank">题库与标尺</button>
+  <button class="tab" data-tab="models">模型配置</button>
+  <button class="tab" data-tab="review">复盘中心</button>
+</nav>
+
+<main>
+<!-- ========== 批改工作台 ========== -->
+<section id="tab-grade" class="panel active">
+  <div id="examPlan" class="exam-plan"></div>
+  <div id="examPlanEditor" class="editor exam-editor hidden"></div>
+  <div class="toolbar">
+    <label>选择套卷
+      <select id="paperSelect"></select>
+    </label>
+    <label>答卷提供者
+      <input id="answerAuthor" type="text" value="本人" placeholder="本人 / 姓名 / 匿名样本">
+    </label>
+    <button class="btn primary" id="btnGradeAll">开始整卷批改</button>
+    <span id="gradeHint" class="muted"></span>
+  </div>
+  <div id="paperInfo" class="paper-info"></div>
+  <div id="questionList" class="qlist"></div>
+  <div id="reportArea" class="report-area hidden"></div>
+</section>
+
+<!-- ========== 主动训练 ========== -->
+<section id="tab-training" class="panel">
+  <div id="trainingStats" class="training-stats"></div>
+  <div id="trainingArea"></div>
+</section>
+
+<!-- ========== 题库与标尺 ========== -->
+<section id="tab-bank" class="panel">
+  <div id="beichenSyncBox"></div>
+  <div class="two-col">
+    <div>
+      <div class="card-head">
+        <h2>题库（<span id="paperCount">0</span> 套）</h2>
+        <div class="answer-tools"><button class="btn" id="btnNewPaper">+ 新建套卷</button><button class="btn" id="btnExportPack">导出题库包</button><button class="btn" id="btnImportPack">导入题库包</button><input type="file" id="fileImportPack" accept=".json" hidden></div>
+      </div>
+      <div id="paperManageList"></div>
+    </div>
+    <div>
+      <h2>北辰评分标尺</h2>
+      <div id="rubricBox" class="rubric-box"></div>
+      <div class="note-block">
+        <strong>准确性说明</strong>
+        <p>本标尺依据北辰遴选公开点评与公开阅卷经验提炼，不是北辰内部逐点分值表。请使用你手上有<strong>真实分数</strong>的卷子跑一次「基准校准」，对照人工分修改采分点与分值，机改分会越用越准。</p>
+      </div>
+    </div>
+  </div>
+  <div id="paperEditor" class="editor hidden"></div>
+</section>
+
+<!-- ========== 模型配置 ========== -->
+<section id="tab-models" class="panel">
+  <div class="note-block">
+    <strong>模型与数据安全</strong>
+    <p>API Key 只保存在本机 <code>data/store.json</code>，不写入日志。点击「批改」时，仅把当前题目、评分标尺和你的作答发给你所选的模型接口；拍照识别会把图片发给所选的视觉模型。除此之外不向任何外部服务发送数据。<br>
+    <b>DeepSeek 的 deepseek-chat / deepseek-reasoner 不支持图片</b>，拍照上传需另配视觉模型（如通义 qwen-vl-max、GLM-4V、GPT-4o）做 OCR，识别文字后再交给 DeepSeek 批改。</p>
+  </div>
+  <div class="cloud-card"><div><b>云端账号与跨设备同步</b><div class="muted">服务器只同步题库、作答和成绩，不会上传模型 API Key。公开静态版需要填写已部署的云端服务器地址。</div></div>
+    <div class="cloud-grid">
+      <label>云端地址<input id="cloudServerUrl" type="url" placeholder="https://your-server.example.com"></label>
+      <label>账号<input id="cloudUsername" autocomplete="username" placeholder="至少 3 个字符"></label>
+      <label>密码<input id="cloudPassword" type="password" autocomplete="current-password" placeholder="至少 8 个字符"></label>
+    </div>
+    <div id="cloudLoginState" class="muted"></div>
+    <div class="answer-tools"><button class="btn primary" id="btnCloudLogin">登录</button><button class="btn" id="btnCloudRegister">注册</button><button class="btn" id="btnCloudSync">同步账号数据</button><button class="btn ghost" id="btnCloudLogout">退出</button></div>
+  </div>
+  <div class="active-row">
+    <label>当前批改模型 <select id="activeLlm"></select></label>
+    <label>当前识图模型 <select id="activeOcr"></select></label>
+    <label>图片最大边长 <input id="imageMaxPx" type="number" min="1000" max="3200" step="100"></label>
+  </div>
+  <div class="card-head"><h2>模型列表</h2><button class="btn" id="btnAddModel">+ 添加模型</button></div>
+  <div id="modelList"></div>
+</section>
+
+<!-- ========== 复盘中心 ========== -->
+<section id="tab-review" class="panel">
+  <div class="toolbar">
+    <label>按套卷筛选 <select id="reviewPaperFilter"></select></label>
+    <label>按答卷提供者筛选 <select id="reviewAuthorFilter"></select></label>
+    <span id="reviewStats" class="muted"></span>
+  </div>
+  <div id="calibrationBox"></div>
+  <div class="two-col review-col">
+    <div>
+      <h2>间隔回炉</h2>
+      <div id="reviewQueue"></div>
+      <h2>历史答卷</h2>
+      <div id="recordList"></div>
+    </div>
+    <div>
+      <h2>分数走势</h2>
+      <div id="trendBox" class="trend-box"></div>
+      <h2>高频失分点</h2>
+      <div id="weakBox"></div>
+    </div>
+  </div>
+  <div id="recordDetail" class="record-detail hidden"></div>
+</section>
+</main>
+
+<div id="guideModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="card-head"><h2>使用说明（Mac mini 执行）</h2><button class="btn sm" id="btnCloseGuide">关闭</button></div>
+    <ol>
+      <li>把整个 <code>henan-linxuan-grader</code> 文件夹拷到 Mac mini，打开「终端」，进入该文件夹后执行：<br><code>python3 server.py</code><br>浏览器打开 <code>http://127.0.0.1:8765</code>。仅监听本机，零第三方依赖；如 8765 端口被占用可用 <code>python3 server.py 9000</code>。</li>
+      <li>打开「模型配置」，在 <code>deepseek-chat</code>（或 <code>deepseek-reasoner</code>）填你的 DeepSeek API Key，并把上方「当前批改模型」选为它，点「测试连接」确认。API Key 只写入本机 <code>data/store.json</code>。</li>
+      <li>拍照识别需另配视觉模型（DeepSeek 不支持图片）：在模型列表添加如通义 <code>qwen-vl-max</code> 的 baseURL/模型名/Key，勾选「支持视觉」，并把「当前识图模型」选为它。Word / PDF / TXT 走本地解析，不需要视觉模型；PDF 解析依赖系统 <code>pdftotext</code>（macOS 可用 <code>brew install poppler</code> 安装，也可直接改用 Word/拍照）。</li>
+      <li>「批改工作台」选套卷 → 逐题粘贴或上传作答 → 点「开始整卷批改」。结果按采分点逐条给判定、原句依据、理由与提分建议；可人工改判并实时重算总分，再「保存到复盘」。</li>
+      <li>每道题批改后，可展开「对照范答与重写」：先看题目原始材料、参考要点和本次作答，再提交重写稿复测。系统保留两次得分，便于确认失分点是否真正补上。</li>
+      <li>北辰模考得分可在批改报告或已保存记录中补录。复盘中心会统计 AI 分与北辰真实分的平均偏差，作为后续校准依据。</li>
+      <li><b>准确性校准（关键一步）</b>：拿你手里<strong>已知北辰真实分数</strong>的 1~2 套卷子各跑一次，对照人工分，在「题库与标尺」里调整采分点、分值与北辰点评口径，直到机改分与真实分偏差收敛（建议目标 ±2~3 分/题）。这套标尺是公开的北辰点评口径提炼，不是内部逐点分值表，校准后才真正贴合你的目标分数。</li>
+    </ol>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
