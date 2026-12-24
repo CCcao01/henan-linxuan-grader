@@ -202,7 +202,11 @@ def inline_asset(path, mime):
 html = html.replace('href="assets/app-icon.svg"', f'href="{inline_asset("assets/app-icon.svg", "image/svg+xml")}"')
 html = html.replace('href="assets/favicon-32.png"', f'href="{inline_asset("assets/favicon-32.png", "image/png")}"')
 html = html.replace('href="assets/apple-touch-icon.png"', f'href="{inline_asset("assets/apple-touch-icon.png", "image/png")}"')
-html = html.replace('<link rel="manifest" href="assets/manifest.webmanifest">', '')
+manifest = json.loads((ROOT / "assets" / "manifest.webmanifest").read_text(encoding="utf-8"))
+for icon in manifest["icons"]:
+    icon["src"] = inline_asset("assets/" + icon["src"], icon["type"])
+manifest_uri = "data:application/manifest+json;base64," + base64.b64encode(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode()).decode()
+html = html.replace('href="assets/manifest.webmanifest"', f'href="{manifest_uri}"')
 html = html.replace('src="assets/app-icon.svg"', f'src="{inline_asset("assets/app-icon.svg", "image/svg+xml")}"')
 html = html.replace('<title>河南遴选批改台 · 北辰口径</title>', '''<title>河南遴选批改台 · 通用单文件版</title>
 <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
