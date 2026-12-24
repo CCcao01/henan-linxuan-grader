@@ -181,29 +181,23 @@ runtime = r"""
 """
 
 mobile_css = r"""
-html{background:#f6f7f9;-webkit-text-size-adjust:100%}
-body{-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
-input,select,textarea{font-size:16px!important}
-.standalone-notice{position:sticky;top:0;z-index:120;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;background:#173d78;color:#fff;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,.15)}
-.standalone-notice span{flex:1;min-width:210px;color:#e4efff}.standalone-notice em{color:#ffe39a;font-style:normal}.standalone-notice .btn{background:#fff;color:#173d78;border-color:#fff}
-.toolbar label{flex:1 1 180px}.toolbar input,.toolbar select{min-width:0;width:100%}
-.qreport,.table-wrap{overflow-x:auto}.qreport table{min-width:620px}
-@media(max-width:720px){
-  .topbar{padding:10px 14px;align-items:flex-start;gap:10px;flex-direction:column}.top-actions{width:100%;overflow-x:auto;padding-bottom:2px}
-  .brand p{max-width:260px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(15,23,42,.12)}
-  .tab{padding:9px 3px;text-align:center;border-bottom:0;border-radius:8px;font-size:12px}.tab.active{background:var(--accent)}
-  main{margin:12px auto 0;padding:0 12px 105px}.toolbar{gap:9px}.toolbar label{width:100%;align-items:flex-start;flex-direction:column;gap:4px}.toolbar .btn{flex:1}
-  .qcard{padding:14px}.qhead{gap:7px}.qprompt{padding:9px 10px}.answer{min-height:190px}.report-area{padding:13px 10px}
-  .score-summary{gap:12px}.bigscore{font-size:34px}.score-summary>div:last-child{width:100%;display:grid!important;grid-template-columns:1fr 1fr}.calibration-row{align-items:stretch}.calibration-row label{width:100%;align-items:flex-start;flex-direction:column}.calibration-row input{width:100%}.j-beichen-note,#recBeichenNote{width:100%;min-width:0}
-  .two-col,.dim-grid,.model-grid,.compare-grid{grid-template-columns:1fr}.rubric-box,.editor,.record-detail{padding:14px 12px}.point-row{grid-template-columns:1fr 1fr}.point-row input:nth-child(3){grid-column:1}.point-row button{grid-column:2;justify-self:start}
-  .exam-plan{padding:14px}.exam-plan-main{gap:10px}.exam-facts{display:grid;gap:7px}.modal{padding:10px}.modal-box{padding:16px;max-height:88dvh}
-  table:not(.qreport table){font-size:12px}th,td{padding:6px}
+body{-webkit-tap-highlight-color:transparent}
+.standalone-notice{
+  width:min(calc(100% - 24px),880px);margin:10px auto 0;padding:9px 12px;z-index:120;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1px solid var(--glass-edge);border-radius:18px;color:var(--text);
+  background:var(--glass-bg);box-shadow:var(--shadow-soft);font-size:13px;
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
 }
+.standalone-notice span{flex:1;min-width:210px;color:var(--muted)}
+.standalone-notice em{color:var(--warning);font-style:normal;font-weight:600}
+@media(prefers-reduced-transparency:reduce){.standalone-notice{background:var(--surface-raised);-webkit-backdrop-filter:none;backdrop-filter:none}}
 """
 
 html = read("index.html")
 html = html.replace('<title>河南遴选批改台 · 北辰口径</title>', '''<title>河南遴选批改台 · 通用单文件版</title>
-<meta name="theme-color" content="#173d78">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a0d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="河南遴选">

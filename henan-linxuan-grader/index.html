@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>河南遴选批改台 · 北辰口径</title>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -12,11 +12,12 @@
     <div class="logo">豫</div>
     <div>
       <h1>河南遴选批改台</h1>
-      <p>北辰口径 · 逐点语义批改 · 本机运行</p>
+      <p>逐点批改 · 主动训练 · 北辰题库</p>
     </div>
   </div>
   <div class="top-actions">
     <span id="srvStatus" class="badge">连接中</span>
+    <button class="btn ghost icon-btn" id="btnTheme" aria-label="切换深浅外观" title="切换深浅外观">◐</button>
     <button class="btn ghost" id="btnGuide">使用说明</button>
     <button class="btn ghost" id="btnExportAll">备份数据</button>
     <button class="btn ghost" id="btnImportAll">恢复备份</button>
@@ -25,11 +26,11 @@
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-tab="grade">批改工作台</button>
-  <button class="tab" data-tab="training">主动训练</button>
-  <button class="tab" data-tab="bank">题库与标尺</button>
-  <button class="tab" data-tab="models">模型配置</button>
-  <button class="tab" data-tab="review">复盘中心</button>
+  <button class="tab active" data-tab="grade"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/></svg><span>批改</span></button>
+  <button class="tab" data-tab="training"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>训练</span></button>
+  <button class="tab" data-tab="bank"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c3-1 5-1 8 1 3-2 5-2 8-1v12c-3-1-5-1-8 1-3-2-5-2-8-1zM12 7v12"/></svg><span>题库</span></button>
+  <button class="tab" data-tab="models"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 17h14"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span>模型</span></button>
+  <button class="tab" data-tab="review"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V9M10 18V5M15 18v-7M20 18H3"/></svg><span>复盘</span></button>
 </nav>
 
 <main>
@@ -134,7 +135,7 @@
 
 <div id="guideModal" class="modal hidden">
   <div class="modal-box">
-    <div class="card-head"><h2>使用说明（Mac mini 执行）</h2><button class="btn sm" id="btnCloseGuide">关闭</button></div>
+    <div class="card-head"><h2>使用说明</h2><button class="btn sm" id="btnCloseGuide">关闭</button></div>
     <ol>
       <li>把整个 <code>henan-linxuan-grader</code> 文件夹拷到 Mac mini，打开「终端」，进入该文件夹后执行：<br><code>python3 server.py</code><br>浏览器打开 <code>http://127.0.0.1:8765</code>。仅监听本机，零第三方依赖；如 8765 端口被占用可用 <code>python3 server.py 9000</code>。</li>
       <li>打开「模型配置」，在 <code>deepseek-chat</code>（或 <code>deepseek-reasoner</code>）填你的 DeepSeek API Key，并把上方「当前批改模型」选为它，点「测试连接」确认。API Key 只写入本机 <code>data/store.json</code>。</li>

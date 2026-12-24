@@ -10,6 +10,21 @@ const CLOUD_SESSION_KEY = 'henan-linxuan-cloud-session-v1';
 let draftSaveTimer = null;
 
 const pad2 = n => String(n).padStart(2, '0');
+function applyTheme(theme) {
+  const resolved = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = resolved;
+  const button = $('#btnTheme'); if (button) {
+    button.innerHTML = resolved === 'dark'
+      ? '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>'
+      : '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5z"/></svg>';
+    button.setAttribute('aria-label', resolved === 'dark' ? '切换到浅色外观' : '切换到深色外观');
+  }
+}
+function initTheme() {
+  let saved = ''; try { saved = localStorage.getItem('henan-ui-theme') || ''; } catch (_) {}
+  applyTheme(saved || null);
+  $('#btnTheme').onclick = () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(next); try { localStorage.setItem('henan-ui-theme', next); } catch (_) {} };
+}
 const chinaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
 const dateAtChinaNoon = s => new Date(String(s) + 'T12:00:00+08:00');
 function thirdWeekendOfMarch(year) {
@@ -1291,6 +1306,7 @@ $('#fileImportAll').onchange = async e => {
 };
 (async function init() {
   try {
+    initTheme();
     loadCloudSession();
     S.state = normalizeState(await api('/api/state'));
     const rolled = rollExamPlanIfNeeded();
