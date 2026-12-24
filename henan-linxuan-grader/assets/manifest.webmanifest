@@ -1,0 +1,14 @@
+{
+  "name": "河南遴选批改台",
+  "short_name": "河南遴选",
+  "description": "逐点批改、主动训练、北辰题库与复盘校准",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f8",
+  "theme_color": "#007aff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

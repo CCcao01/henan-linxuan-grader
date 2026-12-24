@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="河南遴选评分">
+  <defs>
+    <linearGradient id="bg" x1="54" y1="0" x2="456" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#63dcff"/>
+      <stop offset=".42" stop-color="#1686ff"/>
+      <stop offset="1" stop-color="#003fae"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(132 76) rotate(45) scale(355 265)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="badge" x1="302" y1="310" x2="446" y2="454" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd75e"/><stop offset="1" stop-color="#ff9f0a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#002b70" flood-opacity=".34"/></filter>
+    <filter id="glyph" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#003a8c" flood-opacity=".32"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <path d="M0 366c90-51 164-31 238-5 88 34 167-13 274-73v224H0Z" fill="#00388f" fill-opacity=".2"/>
+  <path d="M0 142c78-57 154-71 250-45 77 20 145 20 262-20v88c-91 42-180 46-270 19-88-26-153-5-242 42Z" fill="#fff" fill-opacity=".19"/>
+  <g filter="url(#glyph)"><text x="246" y="354" text-anchor="middle" fill="#fff" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-size="286" font-weight="800">豫</text></g>
+  <circle cx="392" cy="392" r="70" fill="#fff" fill-opacity=".22"/>
+  <circle cx="392" cy="392" r="61" fill="url(#badge)" filter="url(#shadow)"/>
+  <path d="m360 392 21 22 44-49" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

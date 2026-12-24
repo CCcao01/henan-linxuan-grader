@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """把电脑版前端与初始题库打包为一个可独立运行、适配 iPhone/iPad 的 HTML。"""
+import base64
 import json
 from pathlib import Path
 
@@ -195,6 +196,14 @@ body{-webkit-tap-highlight-color:transparent}
 """
 
 html = read("index.html")
+def inline_asset(path, mime):
+    return f"data:{mime};base64," + base64.b64encode((ROOT / path).read_bytes()).decode("ascii")
+
+html = html.replace('href="assets/app-icon.svg"', f'href="{inline_asset("assets/app-icon.svg", "image/svg+xml")}"')
+html = html.replace('href="assets/favicon-32.png"', f'href="{inline_asset("assets/favicon-32.png", "image/png")}"')
+html = html.replace('href="assets/apple-touch-icon.png"', f'href="{inline_asset("assets/apple-touch-icon.png", "image/png")}"')
+html = html.replace('<link rel="manifest" href="assets/manifest.webmanifest">', '')
+html = html.replace('src="assets/app-icon.svg"', f'src="{inline_asset("assets/app-icon.svg", "image/svg+xml")}"')
 html = html.replace('<title>河南遴选批改台 · 北辰口径</title>', '''<title>河南遴选批改台 · 通用单文件版</title>
 <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090a0d" media="(prefers-color-scheme: dark)">

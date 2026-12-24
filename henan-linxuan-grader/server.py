@@ -237,6 +237,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_file(ROOT / "styles.css", "text/css")
         if route == "/app.js":
             return self.send_file(ROOT / "app.js", "application/javascript")
+        if route.startswith("/assets/"):
+            target = (ROOT / route.lstrip("/")).resolve()
+            assets_root = (ROOT / "assets").resolve()
+            if assets_root not in target.parents or not target.is_file():
+                return self.send_json(404, {"error": "not found"})
+            mime = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+            return self.send_file(target, mime)
         if route == "/api/health":
             return self.send_json(200, {"ok": True, "pdftotext": shutil_which("pdftotext")})
         if route == "/api/state":
